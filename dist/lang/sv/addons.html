@@ -1,0 +1,25 @@
+<h1 id="stöd-för-tillägg">Stöd för tillägg</h1>
+<p>Chorus har generellt stöd för tillägg. Eftersom tillägg fungerar på olika sätt är inte all funktionalitet tillgänglig. På sidan <a href="#addons/all">Tillägg</a> listas tillägg som kan köras (t.ex. Global Search) och tillägg som tillhandahåller listor med ljud- och videoinnehåll (t.ex. YouTube). Tillägg som tillhandahåller listor kan också nås via <a href="#browser">webbläsaren</a>.</p>
+<h2 id="sökning-efter-anpassade-tillägg">Sökning efter anpassade tillägg</h2>
+<p>Chorus har inbyggt stöd för sökning i några populära tillägg. Du kan söka efter innehåll från dessa tillägg via söksidan. Skriv till exempel &quot;roliga kattvideor&quot; i sökrutan och välj sedan &quot;YouTube&quot; på söksidan för att visa videor om ämnet från YouTube.</p>
+<p>Om du vill söka efter innehåll från ett tillägg som inte ingår i Chorus kan du lägga till en <a href="#settings/search">egen tilläggssökning</a> som talar om för Chorus hur den ska söka efter innehåll från tillägget.</p>
+<p>För att lägga till en egen sökning måste du veta vilken webbadress tillägget använder för att ge sökresultaten. Det är inte alltid lätt att ta reda på. Du kan behöva granska tilläggskoden eller Kodi-loggarna för att hitta rätt webbadress. Chorus ersätter token <code>[QUERY]</code> med söktermen.</p>
+<h3 id="exempel-på-webbadresser-för-tilläggssökning">Exempel på webbadresser för tilläggssökning</h3>
+<ul>
+<li>YouTube: <code>plugin://plugin.video.youtube/search/?q=[QUERY]</code></li>
+<li>SoundCloud: <code>plugin://plugin.audio.soundcloud/search/query/?q=[QUERY]</code></li>
+<li>Radio: <code>plugin://plugin.audio.radio_de/stations/search/[QUERY]</code></li>
+<li>MixCloud: <code>plugin://plugin.audio.mixcloud/?mode=30&amp;key=cloudcast&amp;offset=0&amp;query=[QUERY]</code></li>
+</ul>
+<h3 id="att-bidra">Att bidra</h3>
+<p>Om du hittar en bra anpassad tilläggssökning som bör ingå i Chorus kan du skicka in en <a href="https://github.com/xbmc/chorus2/pulls">pull request</a>. Se <a href="https://github.com/xbmc/chorus2/blob/master/src/js/apps/addon/soundcloud/addon_soundcloud_app.js.coffee">SoundCloud-modulen</a> som exempel på kodstrukturen. Endast tillägg i det officiella arkivet accepteras.</p>
+<h2 id="aktivera-och-inaktivera-tillägg">Aktivera och inaktivera tillägg</h2>
+<p>På <a href="#settings/addons">inställningssidan</a> kan du aktivera och inaktivera tillägg. Tänk på att vissa tillägg kan påverka andra funktioner om de inaktiveras.</p>
+<h2 id="kända-problem-och-begränsningar">Kända problem och begränsningar</h2>
+<p>Här är några begränsningar som har observerats vid användning av tillägg i Chorus:</p>
+<ul>
+<li>Det går inte att hämta innehåll från tillägg.</li>
+<li>Tilläggsinnehåll kan bara spelas upp via Kodi, inte strömmas till webbläsaren.</li>
+<li>När ett enskilt tilläggsmedium läggs till i spellistan kan posten få en felaktig eller saknad titel. Mappar verkar fungera korrekt. Det här verkar vara ett problem i Kodi API.</li>
+<li>Vissa tillägg fungerar inte alls. Kontakta i så fall tilläggets utvecklare.</li>
+</ul>

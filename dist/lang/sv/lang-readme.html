@@ -1,0 +1,27 @@
+<h1 id="översättningar">Översättningar</h1>
+<p>Du behöver bara grundläggande kunskaper om Git för att uppdatera språkfiler. Den här sidan beskriver hur språkfilerna är uppbyggda.</p>
+<h2 id="var-finns-språkfilerna">Var finns språkfilerna?</h2>
+<p>Språkfilerna lagras på två ställen. <code>LANG_CODE</code> är språkets tvåbokstavskod, till exempel <code>en</code>, <code>sv</code>, <code>fr</code> eller <code>de</code>.</p>
+<h3 id="strängar">Strängar</h3>
+<p><code>src/lang/_strings/LANG_CODE.po</code></p>
+<ul><li>Här finns strängar som används i hela programmet. I allmänhet ska du bara ändra <code>msgstr</code>.</li><li>Om en sträng saknar <code>msgstr</code> kan du kopiera den från <code>en.po</code> och översätta den, till exempel i <code>de.po</code>.</li></ul>
+<pre><code>msgctxt ""
+msgid "Choose a filter"
+msgstr "Välj ett filter"</code></pre>
+<h3 id="sidor">Sidor</h3>
+<p><code>src/lang/LANG_CODE/PAGE.md</code></p>
+<ul><li>Här finns hela sidor som kan ersättas med en översatt version.</li><li>Sidorna är skrivna i <a href="https://en.wikipedia.org/wiki/Markdown">Markdown</a>.</li><li>Om sidan saknas på ditt språk kan du kopiera den från katalogen <code>en</code> och översätta den.</li><li>Skapa bara en <code>PAGE.md</code> när du har översatt hela sidan.</li></ul>
+<h2 id="lägga-till-ett-nytt-språk">Lägga till ett nytt språk</h2>
+<p>Om det nya språket är franska används språkkoden <code>fr</code>.</p>
+<h3 id="registrera-språket-i-appen">Registrera språket i appen</h3>
+<p>Redigera <code>/src/js/helpers/translate.js.coffee</code> och lägg till <code>fr: "French"</code> bland språken i <code>getLanguages</code>.</p>
+<h3 id="kopiera-mapp-och-filstrukturen">Kopiera mapp- och filstrukturen</h3>
+<p>Kopiera de filer du vill översätta från engelskan och placera dem i motsvarande katalog för språket:</p>
+<ul><li><strong>Strängar:</strong> kopiera <code>/src/lang/_strings/en.po</code> till <code>/src/lang/_strings/fr.po</code>.</li><li><strong>Sidor:</strong> kopiera sidor från <code>/src/lang/en/</code> till <code>/src/lang/fr/</code> och översätt dem.</li></ul>
+<h2 id="testning">Testning</h2>
+<p>Du kan testa ändringen genom att bygga projektet:</p>
+<ol><li>Se till att <code>nodejs</code> och <code>npm</code> är installerade.</li><li>Kör <code>cd /chorus/mapp</code>.</li><li>Kör <code>npm install</code> (bara första gången).</li><li>Kör <code>grunt lang</code> för att bygga om språkfilerna i <code>dist/lang</code>.</li><li>Uppdatera Chorus.</li></ol>
+<h2 id="reservspråk">Reservspråk</h2>
+<p>Om en sträng saknar översättning i <code>LANG_CODE.po</code>, eller om motsvarande <code>LANG_CODE/PAGE.md</code> saknas, använder Chorus den engelska texten.</p>
+<h2 id="skicka-in-en-uppdatering">Skicka in en uppdatering</h2>
+<p>Det bästa sättet att skicka in en uppdatering är att skapa en ny gren och öppna en <a href="https://github.com/xbmc/chorus2/pulls">pull request på GitHub</a>.</p>
