@@ -12,7 +12,7 @@ Tangentbordet styr Kodi och standardinteraktion med webbläsaren är inaktiverad
 Markör VÄNSTER = riktning VÄNSTER
 Markör HÖGER = riktning HÖGER
 Markör UPP = riktning UPP
-Markör DOWN = riktning DOWN
+Markör NED = riktning NED
 BACKSTEG = Tillbaka
 ENTER = Välj
 TABB = Stäng
@@ -33,9 +33,9 @@ Tangent ”O” = Skärmvisning
 
 ## Webbläsare
 
-Tangentbordet styr endast webbläsaren. När [remote](#remote) är öppen styr tangenterna endast Kodi.
+Tangentbordet styr endast webbläsaren. När [fjärrkontrollen](#remote) är öppen styr tangenterna endast Kodi.
 
 ## Båda
 
-Tangentbordskommandon utförs i Kodi och i webbläsaren. När [remote](#remote) är öppen styr tangenterna endast
-endast styra Kodi. OBS: Många kommandon delas av både webbläsaren och Kodi. T.ex. Backspace.
+Tangentbordskommandon utförs i Kodi och i webbläsaren. När [fjärrkontrollen](#remote) är öppen styr tangenterna endast
+Kodi. OBS: Många kommandon delas av både webbläsaren och Kodi, till exempel Backsteg.
