@@ -3,6 +3,7 @@
   class SearchApp.Router extends App.Router.Base
     appRoutes:
       "search"        : "view"
+      "search/:media": "view"
       "search/:media/:query"  : "list"
 
   API =
