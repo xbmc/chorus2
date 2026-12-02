@@ -29,7 +29,7 @@ GEM
     compass-validator (3.0.1)
     css_parser (1.6.0)
       addressable
-    ffi (1.9.25)
+    ffi (1.15.5)
     multi_json (1.13.1)
     oily_png (1.2.1)
       chunky_png (~> 1.3.7)
