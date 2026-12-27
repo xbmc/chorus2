@@ -63,6 +63,7 @@ module.exports = function (grunt) {
         'src/lib/core/lodash.js',
         'src/lib/core/backbone.js',
         'src/lib/core/json2.js',
+        'node_modules/nosleep.js/dist/NoSleep.min.js',
         // Libs.
         'src/lib/required/{,**}/*.js',
         'src/lib/ui/*.js',
@@ -87,6 +88,21 @@ module.exports = function (grunt) {
 
   };
 
+  /**
+   * Fail if a src file does not exist (because nonull: true makes grunt-contrib-concat use
+   * grunt.log.warn() which doesn't make task complete with warnings). nonull: true is needed anyway.
+   * https://github.com/gruntjs/grunt-contrib-concat/issues/15#issuecomment-256954277
+   *
+   * @param {*} filepath
+   * @returns always true
+   */
+  function requireFiles(filepath) {
+    if (!grunt.file.exists(filepath)) {
+      grunt.fail.warn('Could not find: ' + filepath);
+      return true; // not our duty to exclude
+    }
+    return true;
+  }
 
   /**
    * Grunt Get Setting (ggs).
@@ -269,6 +285,8 @@ module.exports = function (grunt) {
         separator: ';'
       },
       libs: {
+        nonull: true,
+        filter: requireFiles,
         src: ggs('concatStack', 'src'),
         dest: ggp('jsBuild') + 'libs.js'
       },
@@ -364,6 +382,11 @@ module.exports = function (grunt) {
           {src: 'changelog.txt', dest: 'src/lang/en/app-changelog.md'},
           {src: 'src/lang/readme.md', dest: 'src/lang/en/lang-readme.md'}
         ]
+      },
+      nosleep: {
+        files: [
+          {src: 'node_modules/nosleep.js/LICENSE', dest: 'dist/NoSleep-LICENSE.txt', nonull: true}
+        ]
       }
     }
 
@@ -400,6 +423,7 @@ module.exports = function (grunt) {
     'po2json',
     'copy:lang',
     'marked',
+    'copy:nosleep',
     'eco',
     'coffee',
     'concat:libs',

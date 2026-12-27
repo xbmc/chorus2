@@ -11,6 +11,7 @@
     hashKey: 'kodi'
     defaultPlayer: 'auto'
     ignoreArticle: true
+    keepAwakeEnabled: false
     pollInterval: 10000
     reverseProxy: false
     albumArtistsOnly: true
