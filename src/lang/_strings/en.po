@@ -26,6 +26,10 @@ msgid "Browse and interact with your Music, Movies, TV Shows and more via a web 
 msgstr ""
 
 msgctxt ""
+msgid "Enabled"
+msgstr "Enabled"
+
+msgctxt ""
 msgid "Nothing playing"
 msgstr "Nothing playing"
 
@@ -75,6 +79,18 @@ msgstr ""
 msgctxt ""
 msgid "is the default"
 msgstr "is the default"
+
+msgctxt ""
+msgid "Keep Awake"
+msgstr "Keep Awake"
+
+msgctxt ""
+msgid "Prevent this device's display from sleeping while Chorus is open and can communicate with the server."
+msgstr "Prevent this device's display from sleeping while Chorus is open and can communicate with the server."
+
+msgctxt ""
+msgid "Unable to keep the display awake. Tap or click to retry."
+msgstr "Unable to keep the display awake. Tap or click to retry."
 
 msgctxt ""
 msgid ""

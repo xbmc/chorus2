@@ -63,6 +63,13 @@
           ]
         }
         {
+          title: tr("Keep Awake")
+          id: 'keep-awake'
+          children:[
+            {id: 'keepAwakeEnabled', title: tr("Enabled"), type: 'checkbox', defaultValue: false, description: tr("Prevent this device's display from sleeping while Chorus is open and can communicate with the server.")}
+          ]
+        }
+        {
           title: 'Advanced options'
           id: 'advanced'
           children:[

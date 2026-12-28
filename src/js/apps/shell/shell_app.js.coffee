@@ -88,6 +88,7 @@
       disableThumbsClassOp = if disableThumbs is true then 'add' else 'remove'
       @alterRegionClasses disableThumbsClassOp, 'disable-thumbs'
       @setAppTitle()
+      helpers.keepAwake.configure config.getLocal('keepAwakeEnabled', false)
 
     ## Set app title.
     setAppTitle: ->

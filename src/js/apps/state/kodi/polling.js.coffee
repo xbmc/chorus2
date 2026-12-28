@@ -28,6 +28,7 @@
     ## As most of this is called out of context, we are calling everything
     ## around the timeout in the global instance scope.
     update: ->
+      App.vent.trigger "polling:update"
       if config.getLocal('connected', true) is false
         return
       if App.kodiPolling.failures < App.kodiPolling.maxFailures
